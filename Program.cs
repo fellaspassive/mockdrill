@@ -18,9 +18,7 @@ namespace RobotCleaner
       for (int x = 0; x < width; x++)
       {
         for (int y = 0; y < height; y++)
-        {
           _grid[x, y] = CellType.Empty;
-        }
       }
     }
 
@@ -54,9 +52,7 @@ namespace RobotCleaner
     public void Clean(int x, int y)
     {
       if (IsInBounds(x, y))
-      {
         _grid[x, y] = CellType.Cleaned;
-      }
     }
 
     public void Display(int robotX, int robotY)
@@ -71,9 +67,7 @@ namespace RobotCleaner
         for (int x = 0; x < this.Width; x++)
         {
           if (x == robotX && y == robotY)
-          {
             Console.Write("R ");
-          }
           else
           {
             switch (_grid[x, y])
@@ -101,17 +95,18 @@ namespace RobotCleaner
     private readonly Map _map;
     private readonly IStrategy _strategy;
 
-    public int X { get; set; }
-    public int Y { get; set; }
+    public int X { get; private set; }
+    public int Y { get; private set; }
 
-    public Map Map { get { return _map; } }
+    public Map Map => _map;
 
     public Robot(Map map, IStrategy strategy)
     {
       _map = map;
       _strategy = strategy;
-      X = 0;
-      Y = 0;
+
+      X = map.Width / 2;
+      Y = map.Height / 2;
     }
 
     public bool Move(int newX, int newY)
@@ -137,6 +132,7 @@ namespace RobotCleaner
 
     public void StartCleaning()
     {
+      _map.Display(X, Y); // show starting position
       _strategy.Clean(this);
     }
   }
@@ -166,26 +162,62 @@ namespace RobotCleaner
     public void Clean(Robot robot)
     {
       while (robot.Move(robot.X + 1, robot.Y))
-      {
         robot.CleanCurrentSpot();
-      }
 
       while (robot.Move(robot.X, robot.Y + 1))
-      {
         robot.CleanCurrentSpot();
-      }
 
       while (robot.Move(robot.X - 1, robot.Y))
-      {
         robot.CleanCurrentSpot();
-      }
 
       while (robot.Move(robot.X, robot.Y - 1))
-      {
         robot.CleanCurrentSpot();
-      }
 
       robot.CleanCurrentSpot();
+    }
+  }
+
+  public class SpiralStrategy : IStrategy
+  {
+    public void Clean(Robot robot)
+    {
+      int step = 1;
+      int direction = 0; // 0=right, 1=down, 2=left, 3=up
+
+      int centerX = robot.X;
+      int centerY = robot.Y;
+
+      robot.Map.Clean(centerX, centerY);
+      robot.Map.Display(centerX, centerY);
+
+      while (true)
+      {
+        for (int i = 0; i < 2; i++)
+        {
+          for (int s = 0; s < step; s++)
+          {
+            int newX = robot.X;
+            int newY = robot.Y;
+
+            switch (direction)
+            {
+              case 0: newX++; break;
+              case 1: newY++; break;
+              case 2: newX--; break;
+              case 3: newY--; break;
+            }
+
+            if (!robot.Move(newX, newY))
+              return;
+
+            robot.CleanCurrentSpot();
+          }
+          direction = (direction + 1) % 4;
+        }
+        step++;
+        if (step > Math.Max(robot.Map.Width, robot.Map.Height))
+          break;
+      }
     }
   }
 
@@ -193,8 +225,6 @@ namespace RobotCleaner
   {
     public static void Main(string[] args)
     {
-      Console.WriteLine("Initialize robot simulation...");
-
       Map map = new Map(20, 10);
 
       map.AddDirt(0, 0);
@@ -203,11 +233,10 @@ namespace RobotCleaner
       map.AddDirt(0, 9);
       map.AddObstacle(10, 5);
 
-      IStrategy strategy = new PerimeterHuggerStrategy();
+      // IStrategy strategy = new PerimeterHuggerStrategy();
+      IStrategy strategy = new SpiralStrategy();
 
       Robot robot = new Robot(map, strategy);
-
-      robot.Move(0, 0);
       robot.StartCleaning();
 
       Console.WriteLine("Cleaning completed.");

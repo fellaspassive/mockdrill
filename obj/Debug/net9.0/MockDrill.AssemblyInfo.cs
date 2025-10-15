@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MockDrill")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5ca7d8f1a5c3b15f90d410f2ec67d1ea294db3bd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e15462b8dade82ccaf93408b681de0e06145cb62")]
 [assembly: System.Reflection.AssemblyProductAttribute("MockDrill")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MockDrill")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
