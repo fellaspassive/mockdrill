@@ -1,0 +1,15 @@
+C:\Users\HP\Desktop\IS\MockDrill\bin\Debug\net9.0\MockDrill.exe
+C:\Users\HP\Desktop\IS\MockDrill\bin\Debug\net9.0\MockDrill.deps.json
+C:\Users\HP\Desktop\IS\MockDrill\bin\Debug\net9.0\MockDrill.runtimeconfig.json
+C:\Users\HP\Desktop\IS\MockDrill\bin\Debug\net9.0\MockDrill.dll
+C:\Users\HP\Desktop\IS\MockDrill\bin\Debug\net9.0\MockDrill.pdb
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\MockDrill.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\MockDrill.AssemblyInfoInputs.cache
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\MockDrill.AssemblyInfo.cs
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\MockDrill.csproj.CoreCompileInputs.cache
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\MockDrill.sourcelink.json
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\MockDrill.dll
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\refint\MockDrill.dll
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\MockDrill.pdb
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\MockDrill.genruntimeconfig.cache
+C:\Users\HP\Desktop\IS\MockDrill\obj\Debug\net9.0\ref\MockDrill.dll
